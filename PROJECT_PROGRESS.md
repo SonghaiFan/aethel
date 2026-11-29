@@ -4864,3 +4864,10 @@ git commit -m "feat: tv_core library, segment cuts, explorer player, gitignore, 
 
 - Updated both root README footers to the shared Frank banner and added the reusable footer sync workflow.
 - Preserved project content and signatures; checked footer replacement, links and repeatability.
+
+### 2026-11-29 — 换用无缝的 VisDelta 标志
+
+- 本步目标：Frank 系列页脚里的 VisDelta 图标与 VisDelta 新定稿的标志一致。
+- 实际操作：`.github/brand/series/visdelta.svg` 换成没有缝的版本（圆、三角形和琥珀色重叠区直接相接），位置和大小不变。
+- 结果产出：本仓库的 VisDelta 图标与新标志一致；README 页脚现由共享仓库 `SonghaiFan/SonghaiFan` 的 `assets/series/` 提供，那里的图标单独更新。
+- 下一步：合并 PR 到 deploy。
