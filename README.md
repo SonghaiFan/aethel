@@ -7,69 +7,78 @@
   </a>
 </h1>
 
-<p align="center"><b>Listen, look and compare variations.</b></p>
+<p align="center"><b>Interactive 3D music Theme &amp; Variations explorer with an offline Python audio feature and MERT embedding pipeline.</b></p>
 
-<p align="center">听、看、比较变奏。</p>
+<p align="center">交互式 3D 音乐主题与变奏可视化浏览器，配套离线 Python 音频特征与 MERT Embedding 流水线。</p>
 
 <p align="center">
-  <a href="https://aethel.songhai.site">Live explorer / 在线浏览</a> ·
-  <a href="#run-the-explorer--运行浏览器前端">Run the explorer / 运行前端</a> ·
-  <a href="docs/project_engineering_explanation.md">Engineering notes / 工程说明</a> ·
-  <a href="PROJECT_PROGRESS.md">Progress log / 进度记录</a>
+  <a href="https://aethel.songhai.site">Live / 在线访问</a> ·
+  <a href="https://github.com/SonghaiFan/aethel/issues">Issues</a> ·
+  <a href="docs/project_engineering_explanation.md">Docs / 工程说明</a>
 </p>
 
 ![The Aethel explorer: thousands of theme and variation segments in a 3D space, coloured by period.](.github/brand/screenshot.jpg)
 
-Aethel turns the theme and each variation of a Theme & Variations piece into a visual object you can hear, see and compare. It asks whether variations that sound alike also look alike, and whether similarity in a deep audio embedding can be explained with interpretable features.
+Aethel separates offline audio analysis in Python (35 handcrafted features + MERT-v1-330M embeddings over 692 Theme & Variations recordings) from a static React + Three.js browser explorer. Visit the [live explorer](https://aethel.songhai.site) to browse the visualization directly.
 
-Aethel 把主题与变奏（Theme & Variations）作品中的主题和每段变奏，变成可以听、可以看、可以比较的视觉对象。它想回答：听起来相似的变奏，看起来是否也相似？深度音频表示中的相似性，能否用可解释的特征来说明？
+Aethel 将离线 Python 音频分析（覆盖 692 条主题与变奏录音的 35 维手工特征与 MERT-v1-330M Embedding）与纯前端 React + Three.js 可视化浏览器解耦。产品体验请直接访问[在线浏览器](https://aethel.songhai.site)。
 
-## How it works / 工作原理
+## Quick Start / 本地运行
 
-Heavy audio work runs offline in Python; the browser only reads the results.
+Prerequisites: Node.js 20+ and npm for the web explorer. Pre-computed data lives in `explorer_app/src/data/`, so neither Python nor raw audio files are required to run the frontend.
 
-繁重的音频计算在 Python 中离线完成；浏览器只读取结果。
+前置环境：运行前端浏览器需要 Node.js 20+ 与 npm。预计算数据已存放在 `explorer_app/src/data/` 中，因此无需 Python 或原始音频即可启动前端。
 
-```text
-CSV annotation → raw WAV → segmented WAV → handcrafted features + MERT embeddings
-  → similarity, reduction and clustering → waveform thumbnails → React + Three.js explorer
-```
-
-- **Annotations:** `data/TV_annotation_clean.csv` holds 692 recordings (Classical, Romantic and Modern) with the boundaries and labels of each theme (`T`), variation (`V1`…`Vn`) and extra section.<br>**标注：** `data/TV_annotation_clean.csv` 收录 692 条录音（古典、浪漫和现代时期），记录每段主题（`T`）、变奏（`V1`…`Vn`）和附加段落的边界与标签。
-- **Features:** 35 handcrafted audio features per segment, and MERT-v1-330M embeddings.<br>**特征：** 每个片段 35 维手工音频特征，以及 MERT-v1-330M embedding。
-- **Explorer:** Map, Side and 3D views, Follow, Gallery and Compare. Click a dot to hear that moment.<br>**浏览器：** Map、Side 和 3D 视图，以及 Follow、Gallery 和 Compare。点击一个点就能听到对应的片段。
-
-## Repository layout / 目录结构
-
-| Path / 路径 | What it is / 内容 |
-| --- | --- |
-| [tv_core.py](tv_core.py) | Core library: dataset, handcrafted features, MERT embedder, similarity<br>核心库：数据集、手工特征、MERT 提取、相似度 |
-| [backend/pipeline](backend/pipeline) | Ordered processing scripts: cut segments, extract features and embeddings<br>按顺序执行的处理脚本：切分片段、提取特征和 embedding |
-| [backend/analysis](backend/analysis) | Feature selection, reduction, clustering and thumbnail rendering<br>特征选择、降维、聚类和缩略图渲染 |
-| [backend/export](backend/export) | Writes the explorer's data files to `explorer_app/src/data/`<br>把浏览器所需的数据写入 `explorer_app/src/data/` |
-| [notebooks](notebooks) | The main pipeline notebook; run it from the repository root<br>主流程 notebook；需要从仓库根目录运行 |
-| [explorer_app](explorer_app) | The React, Vite and Three.js explorer deployed to the live site<br>部署到线上站点的 React、Vite 与 Three.js 浏览器 |
-| [docs](docs) | Engineering notes and cluster analysis (Chinese)<br>工程说明和聚类分析（中文） |
-
-## Run the explorer / 运行浏览器前端
-
-You need Node.js and npm.
-
-需要 Node.js 和 npm。
-
-```sh
-cd explorer_app
-npm install
+```bash
+git clone https://github.com/SonghaiFan/aethel.git
+cd aethel/explorer_app
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The explorer reads pre-computed files in `explorer_app/src/data/`, so it runs without Python or audio.
+Open `http://localhost:3000`. No environment variables are required. Raw audio files are not stored in Git; to regenerate features or embeddings offline, follow the Python pipeline notes in [`AGENTS.md`](AGENTS.md).
 
-打开 `http://localhost:3000`。浏览器读取 `explorer_app/src/data/` 中预先计算好的文件，所以不需要 Python 或音频也能运行。
+打开 `http://localhost:3000`。运行前端无需配置环境变量。原始音频文件未提交到仓库；如需离线重新提取特征或 Embedding，请参阅 [`AGENTS.md`](AGENTS.md) 中的 Python 流水线说明。
 
-Audio files are not in this repository. Regenerating features or embeddings needs the audio and the Python environment described in [AGENTS.md](AGENTS.md).
+## Architecture & Structure / 技术栈与目录结构
 
-音频文件不在这个仓库里。重新生成特征或 embedding 需要音频和 [AGENTS.md](AGENTS.md) 中说明的 Python 环境。
+**Tech Stack / 技术栈**: React 19, TypeScript, Vite 6, Three.js (`@react-three/fiber`, `@react-three/drei`), Tailwind CSS 4 (`explorer_app/`); Python offline audio analysis & MERT-v1-330M pipeline (`tv_core.py`, `backend/`).
+
+| Path / 路径 | Description / 说明 |
+| --- | --- |
+| [`explorer_app/`](explorer_app/) | React, Vite, and Three.js interactive explorer deployed to production<br>部署到线上的 React、Vite 与 Three.js 交互浏览器 |
+| [`tv_core.py`](tv_core.py) | Core Python library for dataset loading, handcrafted features, MERT embedder, and similarity<br>Python 核心模块：数据集读取、手工特征、MERT 提取与相似度计算 |
+| [`backend/pipeline/`](backend/pipeline/) | Ordered scripts to cut WAV segments and extract handcrafted features and MERT embeddings<br>按序执行的音频切分、特征提取与 MERT Embedding 脚本 |
+| [`backend/analysis/`](backend/analysis/) | Feature selection, dimensionality reduction, clustering, and waveform thumbnail rendering<br>特征选择、降维、聚类与波形缩略图生成 |
+| [`backend/export/`](backend/export/) | Exports pre-computed JSON/data artifacts into `explorer_app/src/data/`<br>将预计算数据导出至 `explorer_app/src/data/` |
+| [`data/`](data/) | Cleaned Theme & Variations boundary annotations (`TV_annotation_clean.csv`, 692 recordings)<br>清洗后的主题与变奏边界标注数据（`TV_annotation_clean.csv`，692 条录音） |
+| [`docs/`](docs/) & [`notebooks/`](notebooks/) | Engineering notes, cluster analysis, and pipeline notebooks<br>工程说明、聚类分析文档与主流程 Notebook |
+
+## Development & Testing / 开发与测试
+
+Run commands inside `explorer_app/`:
+
+在 `explorer_app/` 目录下执行以下命令：
+
+| Command / 命令 | Purpose / 用途 |
+| --- | --- |
+| `npm run dev` | Start Vite dev server on `http://localhost:3000`<br>在 `http://localhost:3000` 启动 Vite 开发服务器 |
+| `npm run lint` | Run TypeScript type check (`tsc --noEmit`)<br>运行 TypeScript 类型检查（`tsc --noEmit`） |
+| `npm run build` | Build production bundle (`vite build`)<br>生成生产构建（`vite build`） |
+| `npm run preview` | Preview the production build locally<br>本地预览生产构建 |
+| `npm run clean` | Remove the `dist/` build directory<br>清理 `dist/` 构建产物 |
+
+## Contributing / 参与贡献
+
+1. Fork this repository and create a branch from `deploy`.<br>Fork 本仓库并从 `deploy` 默认分支切出新分支。
+2. Run `npm run lint` and `npm run build` inside `explorer_app/` to verify frontend changes; do not commit raw `audio/`, `features/`, or `embeddings/` files.<br>在 `explorer_app/` 中运行 `npm run lint` 与 `npm run build` 校验改动；请勿提交本地生成的 `audio/`、`features/` 或 `embeddings/` 文件。
+3. Open a pull request describing your changes and verification steps.<br>提交 Pull Request，说明修改内容与验证结果。
+
+## License / 许可证
+
+No `LICENSE` file is currently included in this repository. All rights reserved unless otherwise stated.
+
+本仓库目前未包含 `LICENSE` 文件。除非另有说明，保留所有权利。
 
 ---
 
